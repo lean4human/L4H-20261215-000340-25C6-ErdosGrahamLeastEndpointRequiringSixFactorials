@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705",
-      "source": {
-        "revision": "1d74f1cddf2c1728550b7c10e70a831c985fc037",
-        "path": "README.md",
-        "sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "On products of factorials, printed p. 353, Six factors, Fact 14 and Table 1.",
-        "prior_credit": "Erdős and Graham gave the minimum, listed shorter representations below it and left the exhaustive exclusion at 527 to a direct computation. Rafik Zeraoulia published a parity-vector search with a readback covering the range through 5000."
-      },
       "reading": {
         "en": {
           "statement": "The least element of $D_6$ is $527=17\\cdot31$. Establish that $527\\in D_6$ and that $527\\le m$ for every $m\\in D_6$.",
@@ -36,7 +23,44 @@
           "title": "埃尔德什和格雷厄姆事实十四中的恰需六个阶乘的最小端点",
           "value": "该最小值提供了一个有限的检验目标，需要同时给出六项表示，并穷尽排除更短的表示。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除 0! 和重复自变量，允许 1!。端点 0、1 均无法承载六项表示。端点 527 既是见证又是全称下界的取等情形。",
+        "correspondence": {
+          "conclusion": "目标要求 527∈D_6，并要求每个 D_6 成员都不小于 527。两条合取与原文的最小元素等价。",
+          "correspondence": "原刊候选集合 A 的有序枚举给出 Lean 的 Fin j 序列，反向取像恢复 A。恰六项且无短表示给出 F_6\\F_5，冻结稿中英双语都使用此条件。",
+          "definitions": "印刷第338、341–342页定义正整数区间、有限集合的阶乘乘积、至多 k 项的 F_k 和最少恰 k 项的 D_k。",
+          "hypotheses": "自变量限互异正整数且末项等于端点。j≥2 后排除一项只影响端点 1，原刊该端点属于 D_1。整数平方根可换成自然数平方根。",
+          "reviewer": "site-review-GrStgf6K9IhledmtcBG0zr7RCeFioEeOzYf_dNdvwwk",
+          "scope": "评审限事实十四。计数符号按第342页逐端点统计 1 到 n 并包含两端。第346和354页的极限及估计只核定义和适用范围。",
+          "source_statement": "Erdős 与 Graham，On products of factorials，印刷第353页 Six factors 中的 Fact 14 明确给出 n*=527=17·31，n* 是 D_6 的最小元素。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib。来源第353页与 Target.lean 第6–16行逐项比对。Zeraoulia 第4–5节和第6.1节为后续书面计算依据。",
+        "domains": "m、n 为正整数，Lean 在 ℕ 上量化 m 并由成员条件守住实际定义域。每个阶乘自变量至少为 1，根 y 采用自然数。",
+        "evidence": {
+          "audit_sha256": "76fa693e00c8d280a1dfa44cf3c53a3cc68caf020c541f436937964bd21cc290",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2bd1097bb93cc666b1d2138c77bb68654871c8491d7c46ffc9490512082ff4af"
+        },
+        "nonvacuity": "16!·17!·30!·31!·526!·527!=(527·16!·30!·526!)²。穷举确认在相同端点找不到二至五项表示。",
+        "preparer": "site-publication-1d74f1cddf2c1728550b7c10e70a831c985fc037",
+        "reviewer": "site-review-GrStgf6K9IhledmtcBG0zr7RCeFioEeOzYf_dNdvwwk",
+        "source_sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c",
+        "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 353, Six factors, Fact 14 and Table 1.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham gave the minimum, listed shorter representations below it and left the exhaustive exclusion at 527 to a direct computation. Rafik Zeraoulia published a parity-vector search with a readback covering the range through 5000.",
+        "revision": "1d74f1cddf2c1728550b7c10e70a831c985fc037",
+        "sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c"
+      },
+      "state": "ready",
+      "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705"
     }
   }
 }
