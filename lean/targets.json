@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-000340-25C6-ErdosGrahamLeastEndpointRequiringSixFactorials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705",
+      "source": {
+        "revision": "6451f7a07b413f97bced7daa323b09f1a325e1f3",
+        "path": "README.md",
+        "sha256": "cdddc0666d79ca9bc1c63de1b6a709a491716167e2328e3a24a93a7e9336ce4f",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 353, Six factors, Fact 14 and Table 1.",
+        "prior_credit": "Erdős and Graham gave the minimum, listed shorter representations below it and left the exhaustive exclusion at 527 to a direct computation. Rafik Zeraoulia published a parity-vector search with a readback covering the range through 5000."
+      },
+      "reading": {
+        "en": {
+          "statement": "The least element of $D_6$ is $527=17\\cdot31$. Establish that $527\\in D_6$ and that $527\\le m$ for every $m\\in D_6$.",
+          "title": "Erdős and Graham’s Fact 14 on the least endpoint requiring six factorials",
+          "value": "The exact minimum gives a finite benchmark for both a six-factor construction and exhaustive exclusion of shorter representations."
+        },
+        "zh": {
+          "statement": "集合 $D_6$ 的最小元素是 $527=17\\cdot31$。证明 $527\\in D_6$，且每个 $m\\in D_6$ 都满足 $527\\le m$。",
+          "title": "埃尔德什和格雷厄姆事实十四中的恰需六个阶乘的最小端点",
+          "value": "该最小值提供了一个有限的检验目标，需要同时给出六项表示，并穷尽排除更短的表示。"
+        }
+      }
+    }
+  }
 }
