@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 与 m=1 均无法提供两个互异的正自变量。j=2 时，末项约束作用在值为 1 的 Fin 下标。",
+      "clause": "representation",
+      "conclusion": "因 j≥2，确有唯一 i 满足 i.val+1=j。Lean 规定这个下标的值为 m，因此最大自变量正好是 m。",
+      "definitions": "把原文 A⊆[1,m] 的有限集合从小到大排序，得到严格递增数列。反向取数列的值域就恢复集合。",
+      "dependencies": "原刊印刷第338页的正整数和乘积记号，第341页 Products which are squares 的集合定义，以及冻结 Target.lean 第6–11行。",
+      "hypotheses": "二项及以上的表示要求 j≥2。每个自变量须至少为 1，StrictMono 保证互异并使全部前项小于 m。",
+      "nonvacuity": "例如六个自变量 16、17、30、31、526、527 严格递增且均为正，最后一项的自变量固定为 527。",
+      "quantifiers": "给定端点 m 和项数 j，存在一个以 Fin j 为定义域的自然数列。正性与末项条件对每个下标成立。",
+      "scope_and_credit": "该条件沿用 Erdős 和 Graham 对互异正阶乘及最大项的约定。六项表示在本题中还需通过更短项数的排除。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数允许 y=0，但正阶乘的积恒大于零。唯一可能的符号差异由取原整数根的绝对值消去。",
+      "clause": "square-product",
+      "conclusion": "Lean 的等式要求整列阶乘的乘积等于 y 的平方，逐项对应原文对平方乘积的要求。",
+      "definitions": "原文的 m(A) 是 A 中所有自变量的阶乘之积。取整数平方根的绝对值，得到完全等价的自然数见证。",
+      "dependencies": "原刊第338页 m(A) 的乘积记号、第341页平方条件，以及冻结 Target.lean 第12行的 Nat.factorial 与 Finset.univ.prod。",
+      "hypotheses": "乘积的因子来自同一严格递增正整数列，且阶乘值都严格为正。运算使用自然数的乘法和平方。",
+      "nonvacuity": "对端点 527 的六项见证，三对相邻阶乘的乘积除去三个阶乘平方之后，余因子为 17·31·527=527²。",
+      "quantifiers": "对给定表示存在一个自然数 y。Finset.univ 上的乘积遍及 Fin j 中的每个下标，且每个下标仅乘一次。",
+      "scope_and_credit": "平方要求取自 Erdős 和 Graham 的第341页定义。Zeraoulia 第4节给出利用各素数指数奇偶性判定同一条件的等价式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一项只可能由 1! 给出，且 m=1 无法拥有六个互异的正下标。k=2 时更短的二项及以上范围为空。",
+      "clause": "minimum-factor-count",
+      "conclusion": "当 k=6 时，必须构造六项表示并同时排除二、三、四、五项表示，这正是 D_6=F_6\\F_5 的成员条件。",
+      "definitions": "原刊的 F_k 采用至多 k 项，D_k=F_k\\F_{k−1} 采用最少恰 k 项。冻结稿按等价的存在与逐项排除定义 D_k。",
+      "dependencies": "对应原刊第341页的 F_k 和 D_k，第342页的 D_1 和 D_2，以及冻结 Target.lean 第13–15行。",
+      "hypotheses": "额外写出的 1<m 来自两项及以上的正性与互异。一项表示的原刊边界 D_1={1} 对所有 k≥2 的成员判断无影响。",
+      "nonvacuity": "端点 527 展示六项成员条件有实例。323 的三项平方乘积则说明一个复合端点可以因为更短表示而被排除。",
+      "quantifiers": "给定 k 和 m，先要求至少有一个 k 项见证，再对每个 2≤j<k 的自然数排除 j 项见证。目标取 k=6。",
+      "scope_and_credit": "该区分来自 Erdős 和 Graham。Zeraoulia 的定义把第1项特例保留为 F_1={1}，同一本题的二至六项范围一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包括自变量 1，因为 1! 可以影响表示的项数。排除自变量 0，并禁止把 527 再放入较小自变量中。",
+      "clause": "attainment-at-527",
+      "conclusion": "六项见证的平方根可取 527·16!·30!·526!。奇偶向量穷举给出二、三、四、五项的见证数均为零。",
+      "definitions": "按 D_6 的成员定义，构造部分验证 527∈F_6，最少项数部分验证 527∉F_5。两者共同给出可达到性。",
+      "dependencies": "原刊第341页构造 (iii) 和第353页事实十四，Zeraoulia 第4–5节和第6.1节，OEIS A389148 的首项及独立精确计算。",
+      "hypotheses": "六项自变量可取 16、17、30、31、526、527。对短项穷举固定 m=527，所有前项从 1 到 526 取互异正整数。",
+      "nonvacuity": "见证的平方乘积已用整数阶乘与整数平方根复核。527 的质因数分解为 17·31，六项自变量互异亦可逐个读出。",
+      "quantifiers": "对固定端点 527 需要存在一个六项见证，而且对 j=2、3、4、5 中每个 j 都要否定 j 项见证。",
+      "scope_and_credit": "Erdős 和 Graham 给出构造和最小值，527 的短项排除留给直接计算。Zeraoulia 提供完备算法和覆盖此端点的实际运行结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格小于 527 的区间含 526 并排除 527。原刊表一所处范围还包含 169、289、361 三个平方，均用两项排除。",
+      "clause": "universal-minimality",
+      "conclusion": "独立计算在 1 至 526 中得到 426 个有二至五项表示的端点。其余是 99 个质数和端点 1，因此无较小 D_6 成员。",
+      "definitions": "把 isMinimum 6 m 展开即 m∈D_6。与 527∈D_6 合取后，最小值的定义中可达到性和全称下界都已具备。",
+      "dependencies": "原刊第341页 (9)，第342页事实二，第346页事实七和第353页事实十四及表一。另用 Zeraoulia 命题 2.2、5.2 与第6.1节覆盖整个必要区间。",
+      "hypotheses": "界以下的质数及 0、1 可直接排除。对于较小的合数，存在至多五项的见证就能排除 D_6 成员资格。",
+      "nonvacuity": "323 的原刊表项含奇数指数 2、3、5，但 26!·321!·323! 是平方。527 的六项见证给出下界取等的端点。",
+      "quantifiers": "冻结目标对每个自然数 m 给出蕴含。整数序把验证归结为排除严格小于 527 的全部端点，无需给更大端点分类。",
+      "scope_and_credit": "原刊将最小值列为事实十四。后续文献的 5000 截断覆盖本题普遍下界所需的全体竞争者，第354页的渐近估计另有命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2bd1097bb93cc666b1d2138c77bb68654871c8491d7c46ffc9490512082ff4af",
+  "repository": "lean4human/L4H-20261215-000340-25C6-ErdosGrahamLeastEndpointRequiringSixFactorials",
+  "reviewer_operation": "site-review-GrStgf6K9IhledmtcBG0zr7RCeFioEeOzYf_dNdvwwk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第353页事实十四给出有具体数值的最小元。冻结命题兼具 D_6 成员资格和全体成员下界，故完整对应。原刊表一的 323 一行存在排印乘积错误，已用精确见证 26!·321!·323! 与对整个必要区间的独立穷举复核实际命题。Zenodo 1.0 版命题 2.2、5.2 与第6.1节覆盖全部待验端点，附第341页正项构造即构成该命题的完整后续解答。计数与渐近结果在此仅用于核对出处范围。",
+  "source_digest": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c",
+  "target_id": "proposition"
+}

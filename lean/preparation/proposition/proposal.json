@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a $j$-factor representation, with $j\\ge 2$, consists of $1\\le a_1<\\cdots<a_j=m$",
+      "id": "representation",
+      "lean_fragment": "2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an integer $y\\ge 0$ such that $\\prod_{i=1}^{j}a_i!=y^2$",
+      "id": "square-product",
+      "lean_fragment": "(∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 2$, write $D_k$ for the set of endpoints that admit a $k$-factor representation and admit none with $2\\le j<k$.",
+      "id": "minimum-factor-count",
+      "lean_fragment": "let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish that $527\\in D_6$",
+      "id": "attainment-at-527",
+      "lean_fragment": "exact isMinimum 6 527",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that $527\\le m$ for every $m\\in D_6$.",
+      "id": "universal-minimality",
+      "lean_fragment": "∀ m : ℕ, isMinimum 6 m → 527 ≤ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1d74f1cddf2c1728550b7c10e70a831c985fc037",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both membership at 527 and a lower bound on every endpoint whose minimum representation uses six factorials.",
+      "credit": "Paul Erdős and Ronald L. Graham stated Fact 14 in 1976. Rafik Zeraoulia later published an exhaustive parity-vector classification covering the required finite range.",
+      "motivation": "The first endpoint requiring six factorials marks where five factors stop being sufficient for all smaller composite endpoints.",
+      "statement": "The least element of $D_6$ is $527=17\\cdot31$. Establish that $527\\in D_6$ and that $527\\le m$ for every $m\\in D_6$.",
+      "title": "Erdős and Graham’s Fact 14 on the least endpoint requiring six factorials"
+    },
+    "zh": {
+      "contribution": "冻结命题同时形式化了端点 527 的成员资格，以及对每个恰需六项的端点成立的下界。",
+      "credit": "保罗·埃尔德什和罗纳德·L·格雷厄姆于 1976 年给出事实十四。拉菲克·泽拉乌利亚后来发表了覆盖所需有限范围的奇偶向量穷举分类。",
+      "motivation": "第一个恰需六个阶乘的端点，刻画了较小合数均可用至多五项表示的范围边界。",
+      "statement": "集合 $D_6$ 的最小元素是 $527=17\\cdot31$。证明 $527\\in D_6$，且每个 $m\\in D_6$ 都满足 $527\\le m$。",
+      "title": "埃尔德什和格雷厄姆事实十四中的恰需六个阶乘的最小端点"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000340-25C6-ErdosGrahamLeastEndpointRequiringSixFactorials",
+  "review_scope": {
+    "boundary_cases": "排除 0! 和重复自变量，允许 1!。端点 0、1 均无法承载六项表示。端点 527 既是见证又是全称下界的取等情形。",
+    "correspondence": {
+      "conclusion": "目标要求 527∈D_6，并要求每个 D_6 成员都不小于 527。两条合取与原文的最小元素等价。",
+      "correspondence": "原刊候选集合 A 的有序枚举给出 Lean 的 Fin j 序列，反向取像恢复 A。恰六项且无短表示给出 F_6\\F_5，冻结稿中英双语都使用此条件。",
+      "definitions": "印刷第338、341–342页定义正整数区间、有限集合的阶乘乘积、至多 k 项的 F_k 和最少恰 k 项的 D_k。",
+      "hypotheses": "自变量限互异正整数且末项等于端点。j≥2 后排除一项只影响端点 1，原刊该端点属于 D_1。整数平方根可换成自然数平方根。",
+      "reviewer": "site-review-GrStgf6K9IhledmtcBG0zr7RCeFioEeOzYf_dNdvwwk",
+      "scope": "评审限事实十四。计数符号按第342页逐端点统计 1 到 n 并包含两端。第346和354页的极限及估计只核定义和适用范围。",
+      "source_statement": "Erdős 与 Graham，On products of factorials，印刷第353页 Six factors 中的 Fact 14 明确给出 n*=527=17·31，n* 是 D_6 的最小元素。"
+    },
+    "dependencies": "冻结目标直接导入 Mathlib。来源第353页与 Target.lean 第6–16行逐项比对。Zeraoulia 第4–5节和第6.1节为后续书面计算依据。",
+    "domains": "m、n 为正整数，Lean 在 ℕ 上量化 m 并由成员条件守住实际定义域。每个阶乘自变量至少为 1，根 y 采用自然数。",
+    "nonvacuity": "16!·17!·30!·31!·526!·527!=(527·16!·30!·526!)²。穷举确认在相同端点找不到二至五项表示。",
+    "preparer": "site-publication-1d74f1cddf2c1728550b7c10e70a831c985fc037",
+    "reviewer": "site-review-GrStgf6K9IhledmtcBG0zr7RCeFioEeOzYf_dNdvwwk",
+    "source_sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c",
+    "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "On products of factorials, printed p. 353, Six factors, Fact 14 and Table 1.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham gave the minimum, listed shorter representations below it and left the exhaustive exclusion at 527 to a direct computation. Rafik Zeraoulia published a parity-vector search with a readback covering the range through 5000.",
+    "revision": "1d74f1cddf2c1728550b7c10e70a831c985fc037",
+    "sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c"
+  },
+  "source_digest": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c",
+  "sources": {
+    "README.md": {
+      "sha256": "369e071e1ec49b257d156105b421b037bcf12db7ea4fd2bb93ee6f69e784ba4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j\n  exact isMinimum 6 527 ∧ ∀ m : ℕ, isMinimum 6 m → 527 ≤ m\n\n)\n",
+    "state": "preparing",
+    "target_digest": "d2866bcac8f8b7d50d47a10f90707e72c22234e42db4c4afb93e05889aca8705"
+  },
+  "target_id": "proposition"
+}
